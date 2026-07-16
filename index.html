@@ -155,28 +155,6 @@
   .controls-hint{
     font-size:10px; color:var(--text-dim); letter-spacing:1px; text-align:center;
   }
-  .dpad{
-    display:grid;
-    grid-template-columns:repeat(3, 50px);
-    grid-template-rows:repeat(3, 50px);
-    gap:6px;
-    margin-top:2px;
-  }
-  .dpad button{
-    background:rgba(255,255,255,0.03);
-    border:1px solid var(--grid-line);
-    border-radius:12px;
-    color:var(--neon-cyan);
-    font-size:18px;
-    display:flex; align-items:center; justify-content:center;
-    cursor:pointer;
-  }
-  .dpad button:active{background:rgba(62,240,255,0.15); border-color:var(--neon-cyan);}
-  .dpad .up{grid-column:2; grid-row:1;}
-  .dpad .left{grid-column:1; grid-row:2;}
-  .dpad .down{grid-column:2; grid-row:2;}
-  .dpad .right{grid-column:3; grid-row:2;}
-  @media (min-width:720px){ .dpad{display:none;} }
   footer{
     font-size:11px; color:var(--text-dim); letter-spacing:1px;
   }
@@ -218,7 +196,7 @@
         <button class="diff-btn diff-medium" data-diff="medium">متوسط</button>
         <button class="diff-btn diff-hard" data-diff="hard">سخت</button>
       </div>
-      <div class="controls-hint">فاصله = مکث</div>
+      <div class="controls-hint">کیبورد یا کشیدن انگشت روی صفحه · فاصله = مکث</div>
     </div>
 
     <div class="overlay" id="overOverlay">
@@ -232,13 +210,6 @@
       <h1>مکث</h1>
       <button class="btn" id="resumeBtn">ادامه</button>
     </div>
-  </div>
-
-  <div class="dpad" aria-hidden="true">
-    <button class="up" data-dir="up">▲</button>
-    <button class="left" data-dir="left">◀</button>
-    <button class="down" data-dir="down">▼</button>
-    <button class="right" data-dir="right">▶</button>
   </div>
 
   <footer>ساخته‌شده توسط <b>matinf13</b></footer>
@@ -614,22 +585,14 @@
     }
   });
 
-  document.querySelectorAll('.dpad button').forEach(btn=>{
-    btn.addEventListener('click', ()=>{
-      const d = btn.dataset.dir;
-      if(d==='up') setDir(0,-1);
-      if(d==='down') setDir(0,1);
-      if(d==='left') setDir(-1,0);
-      if(d==='right') setDir(1,0);
-    });
-  });
-
+  const swipeZone = document.querySelector('.board-wrap');
   let touchStart = null;
-  canvas.addEventListener('touchstart', e=>{
+  swipeZone.addEventListener('touchstart', e=>{
     const t = e.touches[0];
     touchStart = {x:t.clientX, y:t.clientY};
   }, {passive:true});
-  canvas.addEventListener('touchend', e=>{
+  swipeZone.addEventListener('touchmove', e=>{ e.preventDefault(); }, {passive:false});
+  swipeZone.addEventListener('touchend', e=>{
     if(!touchStart) return;
     const t = e.changedTouches[0];
     const dx = t.clientX - touchStart.x;
